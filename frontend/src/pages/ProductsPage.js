@@ -104,28 +104,28 @@ const ProductsPage = () => {
           </div>
           
           <div className="flex gap-4">
-            <Select value={category} onValueChange={setCategory}>
-              <SelectTrigger data-testid="category-filter" className="w-[180px]">
-                <SelectValue placeholder="Category" />
-              </SelectTrigger>
-              <SelectContent>
-                {categories.map(cat => (
-                  <SelectItem key={cat.id} value={cat.id}>{cat.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <select
+              data-testid="category-filter"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className="w-[180px] border rounded-md px-3 py-2"
+            >
+              {categories.map(cat => (
+                <option key={cat.id} value={cat.id}>{cat.name}</option>
+              ))}
+            </select>
 
-            <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger data-testid="sort-filter" className="w-[180px]">
-                <SelectValue placeholder="Sort by" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="default">Default</SelectItem>
-                <SelectItem value="price-low">Price: Low to High</SelectItem>
-                <SelectItem value="price-high">Price: High to Low</SelectItem>
-                <SelectItem value="name">Name</SelectItem>
-              </SelectContent>
-            </Select>
+            <select
+              data-testid="sort-filter"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="w-[180px] border rounded-md px-3 py-2"
+            >
+              <option value="default">Default</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name</option>
+            </select>
           </div>
         </div>
 
